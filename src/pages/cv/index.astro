@@ -15,11 +15,18 @@ import tensions from '../../assets/cv/tensions.png'
 
 const me = 'Max Cembalest'
 
-const jobs = [
+const jobs: { title: string; company: string; href?: string; dates: string; summary: string }[] = [
+  {
+    title: 'Co-Founder & MTS',
+    company: 'All Purpose',
+    href: 'https://allpurpose.com',
+    dates: '2026–present',
+    summary: 'Building collective intelligence systems.',
+  },
   {
     title: 'AI Labs Engineer',
     company: 'ExodusPoint Capital Management',
-    dates: '2026–present',
+    dates: '2026',
     summary: 'Building evals, memory, personalization, monitoring, and self-improvement loops for AI systems, alongside research.',
   },
   {
@@ -248,7 +255,7 @@ const lastName = (name: string) => name.split(' ').at(-1)
           jobs.map((job) => (
             <div class="job">
               <h3>
-                {job.title} · {job.company} <span class="muted">· {job.dates}</span>
+                {job.title} · {job.href ? <a href={job.href}>{job.company}</a> : job.company} <span class="muted">· {job.dates}</span>
               </h3>
               <p>{job.summary}</p>
             </div>
