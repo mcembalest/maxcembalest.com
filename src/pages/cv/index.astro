@@ -2,49 +2,39 @@
 import { Image } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import Base from '../../layouts/Base.astro'
-import llmJudge from '../../assets/papers/llm-judge.png'
 import diffusion from '../../assets/capstone/diffusion.png'
 import edgePushing from '../../assets/cv/edge-pushing.png'
 import llmEvalWebinar from '../../assets/cv/LLM-eval-webinar-1.png'
 import llmStatsCodingEval from '../../assets/cv/llm-stats-coding-eval.png'
 import nomicDocs from '../../assets/cv/nomic-docs-guides.png'
 import odsc from '../../assets/cv/odsc.png'
-import pearLoss from '../../assets/cv/pear-loss.png'
 import shapleyResiduals from '../../assets/cv/shapresid-eq.png'
-import tensions from '../../assets/cv/tensions.png'
 
 const me = 'Max Cembalest'
 
-const jobs: { title: string; company: string; href?: string; dates: string; summary: string }[] = [
+const jobs: { company: string; href?: string; dates: string; summary: string }[] = [
   {
-    title: 'Co-Founder & MTS',
     company: 'All Purpose',
     href: 'https://allpurpose.com',
     dates: '2026–present',
     summary: 'Building collective intelligence systems.',
   },
   {
-    title: 'AI Labs Engineer',
     company: 'ExodusPoint Capital Management',
     dates: '2026',
-    summary: 'Building evals, memory, personalization, monitoring, and self-improvement loops for AI systems, alongside research.',
+    summary: "Research and system design for ExodusPoint's central AI platform used by the firm's ~150 investment pods daily.",
   },
   {
-    title: 'Developer Advocate',
     company: 'Nomic AI',
     dates: '2024–2025',
-    summary:
-      "Owned the docs and SDKs that tens of thousands of developers used to build with Nomic's embedding models, and benchmarked the models against frontier labs to demonstrate their performance and cost-effectiveness.",
+    summary: 'Developer tools for local LLMs, embedding models, dimensionality reduction, and data visualization.',
   },
   {
-    title: 'Researcher',
     company: 'Arthur AI',
     dates: '2022–2024',
-    summary:
-      "Researched and built LLM evaluation and security systems, benchmarking LLMs to guide which models Arthur's product could rely on.",
+    summary: 'Monitoring and security for machine learning models and LLMs.',
   },
   {
-    title: 'Math & Computer Science Teacher',
     company: 'African Leadership Academy',
     dates: '2018–2020',
     summary:
@@ -90,12 +80,6 @@ const projects: { year: number; rows: Row[] }[] = [
     year: 2025,
     rows: [
       {
-        title: '[Published @ ICLR 2025] Style Outweighs Substance: Failure Modes of LLM Judges in Alignment Benchmarking',
-        text: 'Published research analyzing LLM-judge failure modes for AI alignment. Developed SOS-BENCH benchmark to provide more reliable measurements of model behavior.',
-        href: '/cv/2025/style-outweighs-substance',
-        image: llmJudge,
-      },
-      {
         title: 'Tutorial on Visualizing Neural Network Training Dynamics with UMAP',
         text: 'Contributed a guide to the official UMAP documentation demonstrating neural network training visualization using Nomic Atlas.',
         href: 'https://github.com/lmcinnes/umap/pull/1202',
@@ -140,12 +124,6 @@ const projects: { year: number; rows: Row[] }[] = [
     year: 2023,
     rows: [
       {
-        title: '[Published @ AIES 2023] Reckoning with the Disagreement Problem: Explanation Consensus as a Training Objective',
-        text: 'We formulated a new training objective to improve the consistency of neural network explanations. Presented at the 2023 AAAI/ACM Conference on AI, Ethics, and Society.',
-        href: '/cv/2023/pear',
-        image: pearLoss,
-      },
-      {
         title: 'Applied Research on LLM Evaluation and LLM-as-Judge',
         text: 'Published experiments evaluating large language models, covering methodologies, benchmarking, and implementation strategies.',
         href: 'https://www.arthur.ai/blog/llm-guided-evaluation-using-llms-to-evaluate-llms',
@@ -162,12 +140,6 @@ const projects: { year: number; rows: Row[] }[] = [
   {
     year: 2022,
     rows: [
-      {
-        title: '[Published @ SaTML 2023] Tensions Between the Proxies of Human Values in AI',
-        text: 'Position paper on the tradeoffs between fairness, transparency, and privacy in AI. Presented at the 2023 SaTML Conference on Secure and Trustworthy Machine Learning (IEEE).',
-        href: 'https://arxiv.org/abs/2212.07508',
-        image: tensions,
-      },
       {
         title: 'Article on Shapley Values & Residuals',
         text: 'Article explaining Shapley values and calculating their residuals to measure explainability limitations. Published on TowardsDataScience.',
@@ -222,13 +194,18 @@ const lastName = (name: string) => name.split(' ').at(-1)
   <div class="cv">
     <div class="column summary">
       <section class="block">
-        <h2 id="education">Education</h2>
+        <h2 id="work-experience">Work Experience</h2>
 
-        <p>
-          <strong>Harvard University</strong>, MS in Data Science <span class="muted">· 2022</span><br />
-          <strong>Wesleyan University</strong>, BA in Mathematics and Computer Science, Phi Beta Kappa
-          <span class="muted">· 2018</span>
-        </p>
+        {
+          jobs.map((job) => (
+            <div class="job">
+              <h3>
+                {job.href ? <a href={job.href}>{job.company}</a> : job.company} <span class="muted">· {job.dates}</span>
+              </h3>
+              <p>{job.summary}</p>
+            </div>
+          ))
+        }
       </section>
 
       <section class="block">
@@ -237,7 +214,7 @@ const lastName = (name: string) => name.split(' ').at(-1)
         {
           publications.map((pub) => (
             <p class="publication">
-              {pub.page ? <a href={pub.page}>{pub.title}</a> : pub.title}
+              <a href={pub.page ?? pub.paper}>{pub.title}</a>
               <br />
               <span class="muted">
                 {/* Kept on one line: line breaks here would render as spaces before the commas. */}
@@ -249,18 +226,13 @@ const lastName = (name: string) => name.split(' ').at(-1)
       </section>
 
       <section class="block">
-        <h2 id="work-experience">Work Experience</h2>
+        <h2 id="education">Education</h2>
 
-        {
-          jobs.map((job) => (
-            <div class="job">
-              <h3>
-                {job.title} · {job.href ? <a href={job.href}>{job.company}</a> : job.company} <span class="muted">· {job.dates}</span>
-              </h3>
-              <p>{job.summary}</p>
-            </div>
-          ))
-        }
+        <p>
+          <strong>Harvard University</strong>, MS in Data Science <span class="muted">· 2022</span><br />
+          <strong>Wesleyan University</strong>, BA in Mathematics and Computer Science, Phi Beta Kappa
+          <span class="muted">· 2018</span>
+        </p>
       </section>
     </div>
 
